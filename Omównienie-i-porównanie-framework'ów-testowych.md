@@ -1,7 +1,5 @@
-## Pojęcie Testowania Oprogramowania
+## Testowania Oprogramowania
 
-Proces związany z wytwarzaniem oprogramowania. Jest to jeden z procesów zapewnienia jakości oprogramowania. <br>
-Testowanie ma na celu weryfikację oraz walidację oprogramowania. Weryfikacja oprogramowania pozwala skontrolować, <br>
-czy wytwarzane oprogramowanie jest zgodne ze specyfikacją. Walidacja sprawdza, czy oprogramowanie jest zgodne z oczekiwaniami użytkownika. <br><br> 
-Testowanie oprogramowania może być wdrożone w dowolnym momencie wytwarzania oprogramowania (w zależności od stosowanej metody).
-W podejściu kaskadowym zgodnym z modelem V wysiłek zespołu testerskiego zaczyna się wraz z definicją wymagań i jest kontynuowany po  zaimplementowaniu zdefiniowanych wymagań. Nowsze metody wytwarzania oprogramowania (np. metody zwinne) rozkładają wysiłek testerski równomiernie na poszczególne iteracje i skupiają się na testach jednostkowych oraz automatyzacji weryfikacji wykonywanych przez członków zespołu.
+Cykl życia rozwoju oprogramowania obejmuje różne fazy rozwoju oprogramowania, które obejmują analizę wymagań, komunikację, projektowanie, kodowanie, testowanie i wdrażanie. Testowanie oprogramowania odgrywa kluczową rolę w procesie tworzenia oprogramowania, ponieważ umożliwia jego wydajne wdrażanie. Osiąga się to na dwa sposoby, ręcznie lub automatycznie, co dodatkowo daje pewność, że produkt, który ma być dostarczony, spełnia wymagania klienta lub w jakim celu został zaprojektowany. Ma to na celu wykorzystanie testów Frameworks w SDLC, które są wykonywane w bardzo krótkim czasie. W zakresie tego projektu omówione zostaną cztery platformy testowe o nazwach JUnit, TestNG, Mockito oraz AssertJ 
+
+### JUnit
