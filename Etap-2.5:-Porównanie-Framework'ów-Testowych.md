@@ -1,6 +1,18 @@
 ## Porównanie Framework'ów Testowych
 W Porównaniu struktur testowych skupie się na przybliżeniu różnic, a także podobieństw pomiędzy framework'ami JUnit oraz TestNG. Celowo pomijam porównywanie frameworka Mockito, ponieważ jest on frameworkiem wspomagającym pozostałe omawiane frameworkami.
 
+### Porównanie funkcji oferowanych przez frameworki JUnit oraz TestNG:
+Zarówno frameworki TestNG, jak i JUnit wyglądają podobnie, z wyjątkiem jednej lub dwóch funkcji. Dokonajmy porównania między nimi, aby szybko zdecydować, która technologia jest bardziej korzystna dla testów jednostkowych. Poniższa tabela przedstawia funkcje obsługiwane przez oba:
+| | TestNG | JUnit |
+| -- | ------ | ----- |
+| Obsługa adnotacji | TAK | TAK |
+| Test pakietu | TAK | TAK |
+| Ignorowanie przypadków testowych | TAK | TAK |
+| Testowanie wyjątków | TAK | TAK |
+| Obsługa Timeout'ów | TAK | TAK |
+| Testy parametryczne | TAK | TAK |
+| Testowanie zależności | NIE | TAK |
+
 ### Porównanie oferowanych Adnotacji przez frameworki JUnit oraz TestNG:
 | Lp. | Opis | TestNG | JUnit |
 |---- |----- | ------ | ----- |
