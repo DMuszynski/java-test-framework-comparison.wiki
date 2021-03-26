@@ -110,3 +110,24 @@ public void divideByZero()
         Int i = 1/0;
 }
 ```
+
+### Timeout
+Ta funkcja jest zaimplementowana zarówno w TestNg, jak i JUnit. Timeout służy do przerwania testu, który trwa dłużej niż określony czas (w milisekundach).
+
+**Przykład użycia dla JUnit**
+```java	
+@Test(timeout = 1000)  
+public void method1()
+{  
+	while (true);  
+}
+```
+
+**Przykład użycia dla TestNG**
+```java	
+@Test(timeOut = 1000)  
+public void method1()
+{  
+	while (true);  
+}
+```
