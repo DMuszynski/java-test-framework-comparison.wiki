@@ -77,7 +77,7 @@ Używając obu, możemy pominąć test.
 @Ignore
 public void method1() 
 {
-	System.out.println("Using @Ignore , this execution is ignored");
+    System.out.println("Using @Ignore , this execution is ignored");
 }
 ```
 
@@ -86,7 +86,7 @@ public void method1()
 @Test(enabled=false)
 public void TestWithException()
 {  
-	System.out.println("Method should be ignored as it's not ready yet");
+    System.out.println("Method should be ignored as it's not ready yet");
 }
 ```
 
@@ -98,7 +98,7 @@ Testowanie wyjątków jest dostępne zarówno w TestNG, jak i JUnit. Służy do 
 @Test(expected = ArithmeticException.class)  
 public void divideByZero() 
 {  
-	Int i = 1/0;
+    int i = 1/0;
 }
 ```
 
@@ -107,7 +107,7 @@ public void divideByZero()
 @Test(expectedExceptions = ArithmeticException.class)  
 public void divideByZero()
 {  
-        Int i = 1/0;
+    int i = 1/0;
 }
 ```
 
@@ -119,7 +119,7 @@ Ta funkcja jest zaimplementowana zarówno w TestNg, jak i JUnit. Timeout służy
 @Test(timeout = 1000)  
 public void method1()
 {  
-	while (true);  
+    while (true);  
 }
 ```
 
@@ -128,7 +128,7 @@ public void method1()
 @Test(timeOut = 1000)  
 public void method1()
 {  
-	while (true);  
+    while (true);  
 }
 ```
 
@@ -144,20 +144,20 @@ public class JunitTest{
     
     public JunitTest6(int number)
     {
-       this.number = number;
+        this.number = number;
     }
 
     @Parameters
     public static Collection<Object[]> data() 
     {
-       Object[][] data = new Object[][] { { 1 }, { 2 }, { 3 }, { 4 } };
-       returnArrays.asList(data);
+        Object[][] data = new Object[][] { { 1 }, { 2 }, { 3 }, { 4 } };
+        returnArrays.asList(data);
     }
      
     @Test
     public void parameterTest()
     {
-       System.out.println("Parameterized Number is : " + number);
+        System.out.println("Parameterized Number is : " + number);
     }
 }
 ```
@@ -173,7 +173,7 @@ public class Test1 {
     @Parameters(value="number")
     public void parameterTest(int number)
     {
-    	System.out.println("Parameterized Number is : " + number);
+        System.out.println("Parameterized Number is : " + number);
     }    
 }
 ```
