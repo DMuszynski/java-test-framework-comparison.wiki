@@ -131,3 +131,63 @@ public void method1()
 	while (true);  
 }
 ```
+
+### Testy sparametryzowane
+JUnit zapewnia łatwiejsze i bardziej czytelne podejście do testowania, znane jako test sparametryzowany. Zarówno TestNG, jak i JUnit obsługują sparametryzowane testy, ale różnią się sposobem definiowania wartości parametru. Zobaczmy to jeden po drugim.
+
+**Przykład użycia dla JUnit**
+```java	
+@RunWith(value = Parameterized.class)
+public class JunitTest{
+    
+    privateint number;
+    
+    public JunitTest6(int number)
+    {
+       this.number = number;
+    }
+
+     @Parameters
+    public static Collection<Object[]> data() 
+    {
+       Object[][] data = new Object[][] { { 1 }, { 2 }, { 3 }, { 4 } };
+       returnArrays.asList(data);
+    }
+     
+    @Test
+    public void parameterTest()
+    {
+       System.out.println("Parameterized Number is : " + number);
+    }
+}
+```
+
+**Przykład użycia dla TestNG**
+
+W TestNG, plik XML lub „@DataProvider” jest używany jako parametr do testowania.
+
+Tutaj adnotacja @Parameters zadeklarowana w metodzie wymaga parametru do testowania. Dane użyte jako parametr zostaną dostarczone w plikach konfiguracyjnych XML TestNG. W ten sposób możemy ponownie wykorzystać pojedynczy przypadek testowy z różnymi zestawami danych i uzyskać różne wyniki.
+```java	
+public class Test1 {
+    @Test
+    @Parameters(value="number")
+    public void parameterTest(int number)
+    {
+    	System.out.println("Parameterized Number is : " + number);
+    }    
+}
+```
+Plik xml do użycia dla powyższej klasy:
+```xml	
+<!DOCTYPE suite SYSTEM "http://beust.com/testng/testng-1.0.dtd" >
+<suite name="My test suite">
+<test name="testing">
+    
+<parameter name="number" value="2"/>    
+
+<classes>
+<class name="pl.dmuszynski.Test1" />
+</classes>
+</test>
+</suite>
+```
