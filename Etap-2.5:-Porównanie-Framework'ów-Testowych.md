@@ -31,3 +31,61 @@ Zarówno frameworki TestNG, jak i JUnit wyglądają podobnie, z wyjątkiem jedne
 | 13 | Wykonywane przed wywołaniem pierwszej metody testowej należącej do którejkolwiek z tych grup | @BeforeGroups | n/a |
 | 14 | Uruchomić po ostatniej metodzie testowej należącej do którejkolwiek z wymienionych tutaj grup | @AfterGroups | n/a |
 
+### Test pakietu
+Zestawy są używane do jednoczesnego wykonywania wielu testów. Pakiety można tworzyć przy użyciu zarówno TestNG, jak i JUnit. Jednak pakiety są bardziej wydajne w TestNG, ponieważ używa bardzo różnych metod wykonywania testów.
+ 
+**Przykład użycia dla JUnit**
+
+```java	
+pakage pl.dmuszynski.junit	
+import org.junit.runner.RunWith;		
+import org.junit.runners.Suite;		
+
+@RunWith (Suite.class)				 
+@ Suite.SuiteClasses ({				 
+    SuiteTest1.class,			 
+    SuiteTest2.class,			 
+
+})		 
+
+public class JunitTest {		 
+// Ta klasa pozostaje pusta, jest używana tylko jako uchwyt na powyższe adnotacje		 
+}
+```
+
+**Przykład użycia dla TestNG**
+
+TestNG używa XML do pakowania wszystkich testów w jednym miejscu. Poniżej xml opisuje użycie pakietu podczas pracy z TestNG:
+
+```xml	
+<!DOCTYPE suite SYSTEM "http://beust.com/testng/testng-1.0.dtd" >
+<suite name="My test suite">
+<test name="testing">
+<classes>
+<class name="pl.dmuszynski.SuiteTest1" />
+<class name="pl.dmuszynski.SuiteTest2" />
+</classes>
+</test>
+</suite>
+```
+
+### Ignorowanie przypadków testowych
+Używając obu, możemy pominąć test. Zobaczmy to na przykładzie kodu, jak podano poniżej:
+ 
+**Przykład użycia dla JUnit**
+```java	
+@Ignore
+public void method1() 
+{
+	System.out.println("Using @Ignore , this execution is ignored");
+}
+```
+
+**Przykład użycia dla TestNG**
+```java	
+@Test(enabled=false)
+public void TestWithException()
+{  
+	System.out.println("Method should be ignored as it's not ready yet");
+}
+```
