@@ -89,3 +89,24 @@ public void TestWithException()
 	System.out.println("Method should be ignored as it's not ready yet");
 }
 ```
+
+### Testowanie wyjątków
+Testowanie wyjątków jest dostępne zarówno w TestNG, jak i JUnit. Służy do sprawdzenia, który wyjątek jest wyrzucany z testu.
+
+**Przykład użycia dla JUnit**
+```java	
+@Test(expected = ArithmeticException.class)  
+public void divideByZero() 
+{  
+	Int i = 1/0;
+}
+```
+
+**Przykład użycia dla TestNG**
+```java	
+@Test(expectedExceptions = ArithmeticException.class)  
+public void divideByZero()
+{  
+        Int i = 1/0;
+}
+```
