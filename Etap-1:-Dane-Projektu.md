@@ -15,7 +15,6 @@
 10. **Mockito** - biblioteka programistyczna udostępniającą API do tworzenia mokowalnych obiektów w Javie. <br>
         Obiekt mokowany to nic innego niż atrapa implementacja danego obiektu.
 11. **TestNG** - biblioteka programistyczna służąca do pisania testów dla języka programowania Java.
-12. **AssertJ** - biblioteka używana do pisania płynnych i bogatych asercji w testach Java.
 
 ### Harmonogram pracy wraz z funkcjonalnością:
 
@@ -26,7 +25,7 @@
 |    02.04.2021    |    15.04.2021    |           3          | Projektowanie systemu                                                       |
 |    16.04.2021    |    29.04.2021    |           4          | Implementacja systemu                                                       |
 |    30.04.2021    |    13.05.2021    |           5          | Testowanie oprogramowania z wykorzystaniem framework'ów JUnit oraz Mockito  |
-|    14.05.2021    |    27.05.2021    |           6          | Testowanie oprogramowania z wykorzystaniem framework'ów TestNG oraz AssertJ |
+|    14.05.2021    |    27.05.2021    |           6          | Testowanie oprogramowania z wykorzystaniem framework'ów TestNG              |
 |    28.05.2021    |    10.06.2021    |           7          | Dokumentacja projektu wraz z porównaniem rozwiązań związanych z testowaniem |
 |    11.06.2021    |    24.06.2021    |           8          | Oddanie pracy                                                               |
 
