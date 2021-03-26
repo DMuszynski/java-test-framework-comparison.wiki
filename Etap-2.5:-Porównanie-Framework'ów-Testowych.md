@@ -37,7 +37,7 @@ Zestawy są używane do jednoczesnego wykonywania wielu testów. Pakiety można 
 **Przykład użycia dla JUnit**
 
 ```java	
-pakage pl.dmuszynski.junit	
+package pl.dmuszynski.junit	
 import org.junit.runner.RunWith;		
 import org.junit.runners.Suite;		
 
