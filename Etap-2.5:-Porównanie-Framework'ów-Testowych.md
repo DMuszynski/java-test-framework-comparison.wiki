@@ -70,7 +70,7 @@ TestNG używa XML do pakowania wszystkich testów w jednym miejscu. Poniżej xml
 ```
 
 ### Ignorowanie przypadków testowych
-Używając obu, możemy pominąć test. Zobaczmy to na przykładzie kodu, jak podano poniżej:
+Używając obu, możemy pominąć test.
  
 **Przykład użycia dla JUnit**
 ```java	
@@ -133,7 +133,7 @@ public void method1()
 ```
 
 ### Testy sparametryzowane
-JUnit zapewnia łatwiejsze i bardziej czytelne podejście do testowania, znane jako test sparametryzowany. Zarówno TestNG, jak i JUnit obsługują sparametryzowane testy, ale różnią się sposobem definiowania wartości parametru. Zobaczmy to jeden po drugim.
+JUnit zapewnia łatwiejsze i bardziej czytelne podejście do testowania, znane jako testy sparametryzowany. Zarówno TestNG, jak i JUnit obsługują sparametryzowane testy, ale różnią się sposobem definiowania wartości parametru.
 
 **Przykład użycia dla JUnit**
 ```java	
