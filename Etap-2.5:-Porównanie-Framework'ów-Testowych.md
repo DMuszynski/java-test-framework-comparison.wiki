@@ -140,14 +140,14 @@ JUnit zapewnia łatwiejsze i bardziej czytelne podejście do testowania, znane j
 @RunWith(value = Parameterized.class)
 public class JunitTest{
     
-    privateint number;
+    private int number;
     
     public JunitTest6(int number)
     {
        this.number = number;
     }
 
-     @Parameters
+    @Parameters
     public static Collection<Object[]> data() 
     {
        Object[][] data = new Object[][] { { 1 }, { 2 }, { 3 }, { 4 } };
