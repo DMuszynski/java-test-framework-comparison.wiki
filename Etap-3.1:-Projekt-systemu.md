@@ -10,7 +10,9 @@ W ramach opisu głównych funkcji systemu przedstawione zostaną możliwości sy
 **Użytkownik niezalogowany:**
 * Rejestracja w systemie
 * Logowanie do swojego konta
-* Wyszukiwanie produkcji filmowych 
+* Wyszukiwanie produkcji filmowych i seriali
 * Przeglądanie bazy produkcji filmowych (opisu, średniej ocen filmu oraz dodanych recenzji)
+* Przeglądanie bazy seriali (opisu, średniej ocen serialu oraz dodanych recenzji)
 * Przeglądanie profilów aktorów (opisu, średniej ocen gry aktorskiej)
 * Przeglądanie rankingu produkcji filmowych (możliwość filtrowania po gatunku, kraju pochodzenia oraz roku produkcji)
+* Przeglądanie rankingu seriali (również możliwość filtrowania po gatunku, kraju pochodzenia oraz roku produkcji)
