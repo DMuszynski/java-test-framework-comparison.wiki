@@ -5,3 +5,11 @@ Podczas projektowania systemu skupie się na opracowaniu prostego projektu, któ
 Przygotowywany system będzie ściśle związany z tematyką produkcji filmowych, a konkretniej będzie on umożliwiał użytkownikom wyszukanie z bazy filmów konkretnej produkcji i wystawienia jej oraz aktorom w niej grających oceny (w skali 1-10) oraz pisemnej recenzji. System ten również będzie dawał użytkownikom możliwość gromadzenia znajomych i porównywania dodanych przez nich ocen.
 
 ### Główne funkcje systemu
+W ramach opisu głównych funkcji systemu przedstawione zostaną możliwości systemu, które dostępne będą dla poszczególnych użytkowników:
+
+**Użytkownik niezalogowany:**
+* Rejestracja w systemie
+* Logowanie do swojego konta
+* Wyszukiwanie produkcji filmowych
+* Przeglądanie produkcji filmowych (opisu, średniej ocen filmu oraz dodanych recenzji)
+* Przeglądanie profilów aktorów (opisu, średniej ocen gry aktorskiej)
