@@ -41,7 +41,7 @@ nawet kilkaset na sekundę.
 **Bezpieczeństwo**<br>
 Każdy klient systemu powinien przechodzić proces autoryzacji w celu zalogowania
 się na własne konto. Dane klientów powinny być zaś przechowywane na prywatnej
-platformie chmurowej w odpowiednio zaszyfrowanej formie.
+bazie danych w odpowiednio zaszyfrowanej formie.
 
 **Skalowalność**<br>
 System powinien być w prosty sposób rozbudowywany, czyli powinno się dać łatwo
