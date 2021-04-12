@@ -16,3 +16,12 @@ W ramach opisu głównych funkcji systemu przedstawione zostaną możliwości sy
 * Przeglądanie profilów aktorów (opisu, średniej ocen gry aktorskiej)
 * Przeglądanie rankingu produkcji filmowych (możliwość filtrowania po gatunku, kraju pochodzenia oraz roku produkcji)
 * Przeglądanie rankingu seriali (również możliwość filtrowania po gatunku, kraju pochodzenia oraz roku produkcji)
+
+**Użytkownik zalogowany:**
+* Wszystkie możliwości użytkownika niezalogowanego (oprócz rejestracji i logowania)
+* Edycja danych konta (danych osobowych, danych logowania)
+* Przeglądanie profilu użytkownika systemu (własnego bądź znajomego) zawierającego informacje o ulubionych filmach, serialach, aktorach itd.  
+* Dodawanie/Modyfikacja ocen do produkcji filmowych, seriali oraz gry aktorskiej
+* Dodawanie/Modyfikacja recenzji do produkcji filmowych, seriali oraz gry aktorskiej
+* Wylogowanie z systemu
+
