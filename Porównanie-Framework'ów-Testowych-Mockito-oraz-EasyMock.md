@@ -1,5 +1,5 @@
-
-
+## Porównanie Framework'ów Testowych Mockito oraz EasyMock
+Przeglądając różne artykuły internetowe zawierające informacje o tym, który framework do mockowania jest najlepszy najczęściej trafiałem na opis i porównania frameworków Mockito i EasyMock. Dlatego też postanowiłem wybrać owe biblioteki do wspomagania testów wykonywanych za pomocą JUnit oraz TestNG i porównać je same pod względem użyteczności, różnic czy też skomplikowania.
 
 ### Prosty test wykonany za pomocą EasyMock
 
