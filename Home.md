@@ -25,7 +25,7 @@
 | ---------------- | ---------------- | -------------------- | --------------------------------------------------------------------------- |
 |    19.03.2021    |    01.04.2021    |           2          | Specyfikacja systemu (Przygotowywanego do późniejszych testów)              |
 |                  |                  |                      | Porównanie framework'ów związanych z testowaniem                            |
-|    02.04.2021    |    18.04.2021    |           3          | Projektowanie systemu                                                       |
+|    02.04.2021    |    18.04.2021    |           3          | Projektowanie systemu, dodanie opisu i porównania EasyMock i Mockito        |                                                       
 |    19.04.2021    |    02.05.2021    |           4          | Implementacja systemu                                                       |
 |    03.05.2021    |    16.05.2021    |           5          | Testowanie oprogramowania z wykorzystaniem framework'ów JUnit + Mockito     |
 |    17.05.2021    |    30.05.2021    |           6          | Testowanie oprogramowania z wykorzystaniem framework'ów TestNG + EasyMock   |
