@@ -1,6 +1,6 @@
 * Etap 1
 
-  * [Dane projektu](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Dane-Projektu)
+  * [Dane projektu](https://github.com/DMuszynski/java-test-framework-comparison/wiki)
 
 * Etap 2
 
