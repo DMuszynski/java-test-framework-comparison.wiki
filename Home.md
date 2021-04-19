@@ -16,7 +16,8 @@
 9. **JUnit** - framework służący do tworzenia powtarzalnych testów jednostkowych oprogramowania pisanego w języku Java.
 10. **Mockito** - biblioteka programistyczna udostępniającą API do tworzenia mokowalnych obiektów w Javie. <br>
         Obiekt mokowany to nic innego niż atrapa implementacja danego obiektu.
-11. **TestNG** - biblioteka programistyczna służąca do pisania testów dla języka programowania Java.
+11. **EasyMock** - framework do tworzenia makiet, który jest używany w połączeniu z innymi bibliotekami do testowania jednostkowego, takimi jak JUnit i TestNG.<br> EasyMock jest bardzo podobny do frameworka do mockowania Mockito.
+12. **TestNG** - biblioteka programistyczna służąca do pisania testów dla języka programowania Java.
 
 ### Harmonogram pracy wraz z funkcjonalnością:
 
