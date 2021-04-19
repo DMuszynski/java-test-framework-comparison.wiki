@@ -18,7 +18,13 @@ Jako że nie wszystko na świecie jest idealne to i tu znajdziemy parę problem�
 * Nie można mockować klas które są oznaczone jak final
 * Nie można mockować metod które są oznaczone jako final
 
-
+### Podstawowe adnotacje w Mockito:
+| Adnotacja | Opis |
+|---------- |----- |
+| **@Mock** | Adnotacja ta określa dany obiekt mockowy, i jest ona tożsama z metodą mock |
+| **@InjectMocks** | Adnotacja ta określa w której klasie będą znajdować się zależności które w testach zamieniamy w mocki i których działanie będziemy chcieli programować lub weryfikować. |
+| **@RunWith(MockitoJUnitRunner.class)** | Adnotacja ta jest wykorzystywana, aby móc skorzystać z Mockito w frameworku JUnit4 |
+| **@ExtendWith(MockitoExtension.class)** | Adnotacja ta jest wykorzystywana, aby móc skorzystać z Mockito w frameworku JUnit5 |
 ### Przykład zastosowania
 Mamy klasę, repozytorium, którego celem jest pośredniczenie pomiędzy bazą a innymi obiektami w naszym systemie. Nasza kala zawiera **EntityManagera** który komunikuje się z bazą poprzez ORM w celu pobrania użytkownika. Metoda którą chcemy przetestować otrzymuje parametr Long którym jest id użytkownika w bazie, a zwrócić ma tylko nazwę użytkownika. Prawda że nic prostszego ? Oprócz tego że żeby sprawdzić czy nasza metoda odpowiednio pobiera nazwę użytkownika i ją zwraca musimy:
 
@@ -28,13 +34,7 @@ Mamy klasę, repozytorium, którego celem jest pośredniczenie pomiędzy bazą a
 
 Jak w takim razie możemy ułatwić sobie pracę ? Tworzymy mocka **EntityMenagera** który dla danego id zwróci utworzonego przez nas użytkownika bez całej tej otoczki bazodanowej. Oczywiście w tym momencie testujemy tylko samą cześć kodu który odpowiedzialna jest za pobranie nazwy użytkownika. Musimy mieć pewność że pobierania działa więc testy prawności zapisu i odczytu muszą znaleźć się gdzie indziej by aplikacja była w 100% przetestowana.
 
-### Podstawowe adnotacje w Mockito:
-| Adnotacja | Opis |
-|---------- |----- |
-| **@Mock** | Adnotacja ta określa dany obiekt mockowy, i jest ona tożsama z metodą mock |
-| **@InjectMocks** | Adnotacja ta określa w której klasie będą znajdować się zależności które w testach zamieniamy w mocki i których działanie będziemy chcieli programować lub weryfikować. |
-| **@RunWith(MockitoJUnitRunner.class)** | Adnotacja ta jest wykorzystywana, aby móc skorzystać z Mockito w frameworku JUnit4 |
-| **@ExtendWith(MockitoExtension.class)** | Adnotacja ta jest wykorzystywana, aby móc skorzystać z Mockito w frameworku JUnit5 |
+
 ### Przykładowy kod testów może wyglądać następująco:
 
 ```java
