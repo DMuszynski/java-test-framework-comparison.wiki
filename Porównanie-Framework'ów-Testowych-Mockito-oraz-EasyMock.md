@@ -1,7 +1,24 @@
 ## Porównanie Framework'ów Testowych Mockito oraz EasyMock
-Przeglądając różne artykuły internetowe zawierające informacje o tym, który framework do mockowania jest najlepszy najczęściej trafiałem na opis i porównania frameworków Mockito i EasyMock. Dlatego też postanowiłem wybrać owe biblioteki do wspomagania testów wykonywanych za pomocą JUnit oraz TestNG i porównać je same pod względem użyteczności, różnic czy też skomplikowania.
+Przeglądając różne artykuły internetowe zawierające informacje o tym, który framework do mockowania jest najlepszy najczęściej trafiałem na opis i porównania frameworków Mockito i EasyMock. Dlatego też postanowiłem wybrać owe biblioteki do wspomagania testów wykonywanych za pomocą JUnit oraz TestNG i porównać je same pod względem użyteczności, różnic czy też poziomu skomplikowania.
 
-### Prosty test wykonany za pomocą EasyMock
+### Schemat testu wykonanywanego za pomocą frameworku Mockito oraz EasyMock
+
+**Prosty test wykonany za pomocą Mockito**
+ 		
+```java
+import static org.mockito.Mockito.*;
+
+List mock = mock(List.class);
+
+when(mock.get(0)).thenReturn("one");
+when(mock.get(1)).thenReturn("two");
+
+someCodeThatInteractsWithMock();
+
+verify(mock).clear();                       
+```
+
+**Prosty test wykonany za pomocą EasyMock**
 
 ```java   
 import static org.easymock.classextension.EasyMock.*;
@@ -17,21 +34,6 @@ replay(mock);
 someCodeThatInteractsWithMock();
 
 verify(mock); 
-```
-
-### Prosty test wykonany za pomocą Mockito
- 		
-```java
-import static org.mockito.Mockito.*;
-
-List mock = mock(List.class);
-
-when(mock.get(0)).thenReturn("one");
-when(mock.get(1)).thenReturn("two");
-
-someCodeThatInteractsWithMock();
-
-verify(mock).clear();                       
 ```
 
 ### Nie możesz „szpiegować” za pomocą EasyMock
