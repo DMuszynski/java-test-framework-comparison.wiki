@@ -10,7 +10,7 @@
   * [Framework Mockito](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Framework-Mockito)
   * [Framework EasyMock](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Framework-EasyMock)
   * [Porównanie framework'ów testowych JUnit oraz TestNG](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Por%C3%B3wnanie-Framework'%C3%B3w-Testowych-Junit-oraz-TestNG)
-  * [Porównanie framework'ów testowych Mockito oraz EasyMock]()
+  * [Porównanie framework'ów testowych Mockito oraz EasyMock](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Por%C3%B3wnanie-Framework'%C3%B3w-Testowych-Mockito-oraz-EasyMock)
 
 * Etap 3
 
