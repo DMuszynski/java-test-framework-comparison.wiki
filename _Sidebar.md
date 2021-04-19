@@ -1,23 +1,20 @@
-* [Home](https://github.com/DMuszynski/java-test-framework-comparison/wiki)
-***
-
 * Etap 1
 
-  * [Dane projektu]()
+  * [Dane projektu](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Dane-Projektu)
 
 * Etap 2
 
-  * [Testowanie oprogramowania]()
-  * [Framework JUnit]()
-  * [Framework TestNG]()
-  * [Framework Mockito]()
+  * [Testowanie oprogramowania](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Testowanie-Oprogramowania)
+  * [Framework JUnit](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Framework-JUnit)
+  * [Framework TestNG](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Framework-TestNG)
+  * [Framework Mockito](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Framework-Mockito)
   * [Framework EasyMock]()
-  * [Porównanie framework'ów testowych JUnit oraz TestNG]()
+  * [Porównanie framework'ów testowych JUnit oraz TestNG](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Por%C3%B3wnanie-Framework'%C3%B3w-Testowych-Junit-oraz-TestNG)
   * [Porównanie framework'ów testowych Mockito oraz EasyMock]()
 
 * Etap 3
 
-  * [Projekt przykładowego systemu]()
+  * [Projekt przykładowego systemu](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Projekt-systemu)
 
 * Etap 4
 
