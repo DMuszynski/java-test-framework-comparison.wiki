@@ -2,6 +2,7 @@
 Przeglądając różne artykuły internetowe zawierające informacje o tym, który framework do mockowania jest najlepszy najczęściej trafiałem na opis i porównania frameworków Mockito i EasyMock. Dlatego też postanowiłem wybrać owe biblioteki do wspomagania testów wykonywanych za pomocą JUnit oraz TestNG i porównać je same pod względem użyteczności, różnic czy też poziomu skomplikowania.
 
 ### Schemat testu wykonanywanego za pomocą frameworku Mockito oraz EasyMock
+Tutaj zaprezentowane zostaną przykładowe schematy testowe, ukazujące jak wykonuje się testy dla frameworku Mockito oraz EasyMock i ukazujące ich różnice.
 
 **Prosty test wykonany za pomocą Mockito**
  		
@@ -35,6 +36,132 @@ someCodeThatInteractsWithMock();
 
 verify(mock); 
 ```
+
+### Różnice implementacyjne przy różnych przypadkach użycia 
+Tu przedstawione zostaną różnice w implementacji różnych przypadków, w których wykorzystuje się frameworki testowe Mockito oraz EasyMock.
+
+**Stubbing metod typu void - Mockito**
+```java
+List mock = mock(List.class);
+
+doThrow(new RuntimeException()).when(mock).clear();
+```
+
+**Stubbing metod typu void - EasyMock**
+```java
+List mock = createNiceMock(List.class);
+
+mock.clear();
+expectLastCall().andThrow(new RuntimeException());
+
+replay(mock);
+```
+
+**Rzucanie wyjątków - Mockito**
+
+Zgłaszanie wyjątków można wyszydzać za pomocą .thenThrow (ExceptionClass.class) po Mockito.when (mock.method (args)).
+
+```java
+@Test
+public void mockExceptionThrowin() {
+    UserForm userForm = new UserForm();
+    Mockito.when(loginService.login(userForm)).thenThrow(IllegalArgumentException.class);
+
+    String login = loginController.login(userForm);
+
+    Assert.assertEquals("ERROR", login);
+    Mockito.verify(loginService).login(userForm);
+    Mockito.verifyZeroInteractions(loginService);
+}
+```
+
+**Rzucanie wyjątków - EasyMock**
+
+Rzucanie wyjątków można wyśmiewać za pomocą .andThrow (new ExceptionClass ()) po wywołaniu EasyMock.expect (…).
+
+```java
+@Test
+public void mockExceptionThrowing() {
+    UserForm userForm = new UserForm();
+    EasyMock.expect(loginService.login(userForm)).andThrow(new IllegalArgumentException());
+    EasyMock.replay(loginService);
+
+    String login = loginController.login(userForm);
+
+    Assert.assertEquals("ERROR", login);
+    EasyMock.verify(loginService);
+}
+```
+
+**Dopasowywanie argumentów niestandardowych - Mockito**
+
+Czasami dopasowywanie argumentów dla wywołań pozorowanych musi być trochę bardziej złożone niż tylko ustalona wartość lub anyString (). W takich przypadkach Mockito ma swoją klasę dopasowującą, która jest używana z argThat (ArgumentMatcher <>).
+
+```java
+@Test
+public void argumentMatching() {
+    UserForm userForm = new UserForm();
+    userForm.username = "foo";
+    // default matcher
+    Mockito.when(loginService.login(Mockito.any(UserForm.class))).thenReturn(true);
+
+    String login = loginController.login(userForm);
+
+    Assert.assertEquals("OK", login);
+    Mockito.verify(loginService).login(userForm);
+    // complex matcher
+    Mockito.verify(loginService).setCurrentUser(ArgumentMatchers.argThat(
+        new ArgumentMatcher<String>() {
+            @Override
+            public boolean matches(String argument) {
+                return argument.startsWith("foo");
+            }
+        }
+    ));
+}
+```
+
+**Dopasowywanie argumentów niestandardowych - EasyMock**
+
+Dopasowanie niestandardowych argumentów jest nieco bardziej skomplikowane w EasyMock, ponieważ musisz utworzyć statyczną metodę, w której tworzysz rzeczywisty element dopasowujący, a następnie raportujesz go za pomocą EasyMock.reportMatcher (IArgumentMatcher).
+
+Po utworzeniu tej metody używasz jej na pozorowanym oczekiwaniu z wywołaniem metody (jak widać w przykładzie w wierszu).
+
+```java
+@Test
+public void argumentMatching() {
+    UserForm userForm = new UserForm();
+    userForm.username = "foo";
+    // default matcher
+    EasyMock.expect(loginService.login(EasyMock.isA(UserForm.class))).andReturn(true);
+    // complex matcher
+    loginService.setCurrentUser(specificArgumentMatching("foo"));
+    EasyMock.replay(loginService);
+
+    String login = loginController.login(userForm);
+
+    Assert.assertEquals("OK", login);
+    EasyMock.verify(loginService);
+}
+
+private static String specificArgumentMatching(String expected) {
+    EasyMock.reportMatcher(new IArgumentMatcher() {
+        @Override
+        public boolean matches(Object argument) {
+            return argument instanceof String 
+              && ((String) argument).startsWith(expected);
+        }
+
+        @Override
+        public void appendTo(StringBuffer buffer) {
+            //NOOP
+        }
+    });
+    return null;
+}
+```
+
+
 
 ### Nie możesz „szpiegować” za pomocą EasyMock
 Mockito ma fajną funkcję zwaną szpiegowaniem. Tworzysz rzeczywisty obiekt (nie makietę) i szpiegujesz go. Zasadniczo oznacza to, że obiekt będzie się zachowywał normalnie, ale wszystkie wywołania metod będą rejestrowane, co pozwoli na ich późniejszą weryfikację. Oto przykład:
