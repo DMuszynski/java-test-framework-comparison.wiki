@@ -37,6 +37,8 @@ verify(mock).clear();
 ### Nie możesz „szpiegować” za pomocą EasyMock
 Mockito ma fajną funkcję zwaną szpiegowaniem. Tworzysz rzeczywisty obiekt (nie makietę) i szpiegujesz go. Zasadniczo oznacza to, że obiekt będzie się zachowywał normalnie, ale wszystkie wywołania metod będą rejestrowane, co pozwoli na ich późniejszą weryfikację. Oto przykład:
 
+**Przykład użycia dla Mockito**
+
 ```java
 List list = new LinkedList(); // real object
    List spy = spy(list); // spy wrapper
@@ -60,6 +62,8 @@ List list = new LinkedList(); // real object
 W EasyMock nie ma szpiegowania jako takiego. Próbowałem jednak pomyśleć o przypadkach użycia i doszedłem do wniosku, że używając podzbioru funkcji przechwytywania EasyMock, częściowego mockowania i delegowania, powinienem być w stanie objąć je wszystkie. Może to być jednak bardziej uciążliwe. Ale myślę, że takie przypadki użycia są dość rzadkie. Nie jestem przeciwny dodawaniu funkcji szpiegowskiej, jeśli nie okaże się to błędne.
 
 Jeśli chodzi o powyższy przykład, musimy pomyśleć o celu tego testu. Powiedzmy, że w tym przypadku mamy jakiś stary kod, dla którego chcemy się upewnić, że metoda add jest wywoływana z odpowiednim parametrem, ale chcemy zachować jej zwykłe zachowanie. Jest to dość rzadkie, ale może się zdarzyć. Możemy to zrobić w ten sposób:
+
+**Przykład użycia dla EasyMock**
 
 ```java
 // Real object
@@ -85,3 +89,46 @@ Jeśli chodzi o powyższy przykład, musimy pomyśleć o celu tego testu. Powied
     // this is unnecessary since checking the capture is enough
     verifyAll();
 ```
+
+### EasyMock częściej psuje testy
+Tak. Tak to powinno byc. Przynajmniej taki jest mój punkt widzenia. To naprawdę jedna z głównych różnic. Z EasyMock będziesz musiał oczekiwać wszystkiego. Więc twoje testy się zepsują, gdy tylko coś zmienisz. Z Mockito zweryfikujesz, czego chcesz i tylko te weryfikacje mogą się zepsuć.
+
+Co za różnica? EasyMock zmusza Cię do oczekiwania wszystkiego. Twoje testy się wtedy zepsują i będziesz zmuszony wrócić do każdego z nich i zadać sobie pytanie „Hum, czy to miało się zepsuć?”. Mockito nie zmusi Cię do niczego. Tak więc test zweryfikuje tylko to, co pierwotna myśl programisty byłaby istotna. Ale wtedy, pracując nad inną częścią kodu, nie będziesz wiedział, że faktycznie brakuje weryfikacji. Nie będziesz zmuszony spojrzeć na stare testy. Wszystkie testy pozostaną zielone, a paskudne błędy wkradną się do środka. Dla mnie to główna różnica. Kompromis między szybszym napisaniem testu a testem sprawdzającym nieoczekiwane. Spójrzmy na przykład, który to ilustruje.
+
+**Przykład użycia dla Mockito**
+
+```java
+//mock creation
+ List mockedList = mock(List.class);
+
+ // call the mock in some business code
+ mockedList.add("one"); // the return value isn't used nor specified
+ // mockedList.clear(); // adding this call in the business code WON'T break the test
+
+ //verification that add() was called with the right parameter
+ verify(mockedList).add("one");
+```
+
+**Przykład użycia dla EasyMock**
+
+```java
+
+//mock creation
+ List mockedList = createMock(List.class);
+ // We are forced to return a meaningful value
+ expect(mockedList.add("one").andReturn(true);
+ replayAll();
+
+ // call the mock in some business code
+ mockedList.add("one"); // the return value isn't used by was specified
+ // mockedList.clear(); // adding this call in the business code will break the test
+
+ //verification that add() was called with the right parameter
+ // and that no other methods were called
+ verifyAll();
+```
+
+Przykład EasyMock testuje to, co było zamierzone, ale robi również dwie rzeczy za kulisami.
+
+Upewnienie się, że makieta dokładnie mockuje listę, wymuszając zwrócenie wartości
+Zapobieganie działaniu testu, jeśli inne wywołania makiet są wykonywane przez kod biznesowy. To zmusi nas do zastanowienia się, czy złamanie tego testu było oczekiwane przez naszą refaktoryzację.
