@@ -28,3 +28,19 @@ W tym podrozdziale zajmę się omówieniem encji bazodanowych wykorzystywanych w
 
 <br>
 
+**Production** -  encja definiująca abstrakcyjną produkcje dla seriali oraz filmów w systemie.<br> Zawiera ona takie pola jak:
+ * id - identyfikator produkcji,
+ * name - nazwa produkcji,
+ * description - opis produkcji,
+ * releaseDate - data premiery,
+ * images - zdjęcia z filmu. Relacja jeden do wielu.
+ * rating - ocena filmu. Relacja jeden do wielu.
+ * cast - obsada filmowa. Relacja jeden do wielu.
+
+<br>
+
+**Film** - encja definiująca produkcje filmową w systemie.<br> Zawiera ona takie pola jak:
+ * production_id - identyfikator produkcji.
+
+**Series** - encja definiująca produkcje serialową w systemie.<br> Zawiera ona takie pola jak:
+ * production_id - identyfikator produkcji.
