@@ -16,6 +16,15 @@ W tym podrozdziale zajmę się omówieniem encji bazodanowych wykorzystywanych w
 
 **Authority** -  encja definiująca autorytet użytkownika systemu.<br> Zawiera ona takie pola jak:
  * id - identyfikator autorytetu,
- * authorityType - pole typu enum definiujące typ autorytetu np. ROLE_USER, ROLE_ADMIN
- * users - zbiór użytkowników posiadających owe autorytety. Powiązanie wiele do wielu
+ * authorityType - pole typu enum definiujące typ autorytetu np. ROLE_USER, ROLE_ADMIN,
+ * users - zbiór użytkowników posiadających owe autorytety. Powiązanie wiele do wielu.
+
+<br>
+
+**Token** -  encja definiująca token użytkownika systemu potrzebny do potwierdzenia rejestracji.<br> Zawiera ona takie pola jak:
+ * user_id - identyfikator użytkownika,
+ * value - unikatowa wartość tokena,
+ * user - pole definiujące użytkownika. Powiązanie jeden do wielu.
+
+<br>
 
