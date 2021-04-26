@@ -15,6 +15,7 @@
 * Etap 3
 
   * [Projekt przykładowego systemu](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Projekt-systemu)
+  * [Opis encji bazodanowych projektu](https://github.com/DMuszynski/java-test-framework-comparison/wiki/Opis-encji-bazodanowych-projektu)
 
 * Etap 4
 
