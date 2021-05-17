@@ -33,6 +33,8 @@ W tym podrozdziale zajmę się omówieniem encji bazodanowych wykorzystywanych w
  * name - nazwa produkcji,
  * description - opis produkcji,
  * releaseDate - data premiery,
+ * productionPlace - miejsce produkcji
+ * genre - gatunek produkcji
  * images - zdjęcia z filmu. Relacja jeden do wielu.
  * rating - ocena filmu. Relacja jeden do wielu.
  * cast - obsada filmowa. Relacja jeden do wielu.
@@ -41,6 +43,9 @@ W tym podrozdziale zajmę się omówieniem encji bazodanowych wykorzystywanych w
 
 **Film** - encja definiująca produkcje filmową w systemie.<br> Zawiera ona takie pola jak:
  * production_id - identyfikator produkcji.
+ * direction - reżyseria filmu.
+ * scenario - scenariusz filmu.
 
 **Series** - encja definiująca produkcje serialową w systemie.<br> Zawiera ona takie pola jak:
  * production_id - identyfikator produkcji.
+ * creator - twórcy serialu
