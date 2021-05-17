@@ -49,3 +49,15 @@ W tym podrozdziale zajmę się omówieniem encji bazodanowych wykorzystywanych w
 **Series** - encja definiująca produkcje serialową w systemie.<br> Zawiera ona takie pola jak:
  * production_id - identyfikator produkcji.
  * creator - twórcy serialu
+
+**Genre** - encja definiująca gatunek produkcji w systemie.<br> Zawiera ona takie pola jak:
+ * id - identyfikator gatunku produkcji.
+ * genreType - typ gatunku produkcji.
+
+**ProductionGenreType** - enum zawierający typy gatunków produkcji. <br> Zawiera ona takie dane jak np.:
+ * DRAMA
+ * ACTION
+ * COMEDY
+
+
+
